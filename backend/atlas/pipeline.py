@@ -19,6 +19,7 @@ from atlas.price_action.engine import PriceActionEngine, PriceActionParams, Pric
 from atlas.strategy.base import SetupEvaluation, Signal
 from atlas.backtest.bracket_sim import BracketSimulator
 from atlas.strategy.always_in import AlwaysInParams, AlwaysInStrategy
+from atlas.strategy.master_scalper import MasterScalperParams, MasterScalperStrategy
 from atlas.strategy.brooks_method import BrooksMethodParams, BrooksMethodStrategy
 from atlas.strategy.h2l2_momentum import H2L2MomentumParams, H2L2MomentumStrategy
 from atlas.strategy.second_entry import SecondEntryParams, SecondEntryStrategy
@@ -32,6 +33,8 @@ def make_strategy(symbol: Symbol, params):
         return BrooksMethodStrategy(symbol, params)
     if isinstance(params, AlwaysInParams):
         return AlwaysInStrategy(symbol, params)
+    if isinstance(params, MasterScalperParams):
+        return MasterScalperStrategy(symbol, params)
     return SecondEntryStrategy(symbol, params)
 
 

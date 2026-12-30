@@ -25,6 +25,9 @@ from atlas.strategy.second_entry import STRATEGY_ID, STRATEGY_VERSION, SecondEnt
 
 def _strategy_ids(params) -> tuple[str, str]:
     from atlas.strategy import always_in as _ai
+    from atlas.strategy import master_scalper as _ms
+    if isinstance(params, _ms.MasterScalperParams):
+        return _ms.STRATEGY_ID, _ms.STRATEGY_VERSION
     from atlas.strategy import brooks_method as _bm
     if isinstance(params, _ai.AlwaysInParams):
         return _ai.STRATEGY_ID, _ai.STRATEGY_VERSION

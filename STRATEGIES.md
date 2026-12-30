@@ -218,6 +218,12 @@ Extraída das marcações do usuário em 18 pregões reais (artefato "Marcação
 Direção do dia pelo rompimento confirmado da EMA 20 (barra de força além da média + barra seguinte além da média); só opera a favor; ordem stop 1 tick além de toda barra de força a favor; stop na ponta oposta; sem entradas quando o range das últimas 20 barras ≤ 4,2 ATR (limite aprendido das marcações de TTR do usuário); gestão de 2 lotes com zero a zero na barra a favor.
 Resultado sem custos (jul/2025–nov/2026, 3 pares): 8.881 sinais, −0,019R (t −2,5). Nos 18 pregões marcados: −0,038R, contra +0,59R das entradas marcadas pelo usuário com o gráfico inteiro visível (viés de retrospectiva). Entradas com ordem limite ("acima de toda barra ruim") ainda não estão no modelo.
 
+## 6.4 Estratégia E — "Master Scalper" (regra do usuário, experimental)
+
+Código: `backend/atlas/strategy/master_scalper.py`; testes: `backend/tests/test_strategy_master_scalper.py`; CLI `--strategy E`.
+Toda boa barra de tendência (corpo ≥ 50% e fechamento no quarto extremo a favor) gera ordem stop 1 tick além da barra, válida no candle seguinte; stop 1 tick além da ponta oposta; alvo 1:1 do risco. Sem filtros; posições simultâneas permitidas.
+Primeiro resultado (60 pregões reais de forex, sem custos): 1.767 operações, acerto 50,6%, +4,5R no total (+0,003R por operação, t +0,1); com 0,5 pip de spread, −150R.
+
 ## 7. Estratégias futuras (não implementadas)
 B. Breakout Pullback · C. Failed Breakout em Trading Range · D. Continuação após rompimento com follow-through.
 Só serão adicionadas depois que o motor da Estratégia A estiver validado com dados reais (critério do roadmap).
