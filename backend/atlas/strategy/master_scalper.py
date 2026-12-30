@@ -31,9 +31,9 @@ SPEC = StrategySpec(
     entry="Ordem stop 1 tick além da barra, válida no candle seguinte.",
     stop="1 tick além da ponta oposta da barra.",
     target="1:1 do risco a partir da entrada.",
-    horizon="Até stop, alvo ou fim do pregão.",
+    horizon="Até stop, alvo ou fim do pregão; com time_exit_bars=1, até o fechamento do candle de entrada (one bar trade).",
     cancel_conditions=("Ordem não acionada no candle seguinte",),
-    exit_conditions=("Stop", "Alvo", "Fim da sessão"),
+    exit_conditions=("Stop", "Alvo", "Fechamento do candle de entrada (one bar trade)", "Fim da sessão"),
     references=("Regra definida pelo usuário ('Master Scalper').",),
 )
 
@@ -46,7 +46,7 @@ class MasterScalperParams(BaseModel):
     min_risk_ticks: int = Field(2, ge=1)
     be_on_favorable_close: bool = False
     flatten_minutes_before_close: int = Field(5, ge=0, le=60)
-    time_exit_bars: int = 0
+    time_exit_bars: int = Field(0, ge=0, description="1 = one bar trade: sai no fechamento do candle de entrada se stop/alvo não forem atingidos")
 
 
 class MasterScalperStrategy:
@@ -86,7 +86,7 @@ class MasterScalperStrategy:
                 symbol=self.symbol, contract=bar.contract, side=side, signal_bar=bar, setup_label="BARRA DE TENDÊNCIA",
                 entry_price=entry, stop_price=stop,
                 target_price=self.cs.round_to_tick(entry + d * p.target_r * risk, "down" if d > 0 else "up"),
-                risk_points=risk, risk_ticks=self.cs.price_diff_to_ticks(risk), target_r=p.target_r, time_exit_bars=0,
+                risk_points=risk, risk_ticks=self.cs.price_diff_to_ticks(risk), target_r=p.target_r, time_exit_bars=p.time_exit_bars,
                 pullback_start_ts=bar.ts_open, criteria=crit, context={"bar": m.as_dict()}, order_type="stop",
                 lot_role="entry", be_on_favorable_close=p.be_on_favorable_close)
         return [SetupEvaluation(STRATEGY_ID, side, "BARRA DE TENDÊNCIA", bar, "candidate", crit, ok, bar.ts_open, signal)]

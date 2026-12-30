@@ -223,6 +223,7 @@ Resultado sem custos (jul/2025–nov/2026, 3 pares): 8.881 sinais, −0,019R (t 
 Código: `backend/atlas/strategy/master_scalper.py`; testes: `backend/tests/test_strategy_master_scalper.py`; CLI `--strategy E`.
 Toda boa barra de tendência (corpo ≥ 50% e fechamento no quarto extremo a favor) gera ordem stop 1 tick além da barra, válida no candle seguinte; stop 1 tick além da ponta oposta; alvo 1:1 do risco. Sem filtros; posições simultâneas permitidas.
 Primeiro resultado (60 pregões reais de forex, sem custos): 1.767 operações, acerto 50,6%, +4,5R no total (+0,003R por operação, t +0,1); com 0,5 pip de spread, −150R.
+Variante "one bar trade" (`time_exit_bars=1`): se stop e alvo não forem atingidos, sai no fechamento do candle de entrada. Mesmos 60 pregões, sem custos: 1.776 operações, +38,2R (+0,021R por operação, t +1,6); 81% das saídas no fechamento (média −0,006R), 11% no alvo, 8% no stop. Como tudo se decide dentro de um único candle, o resultado depende da suposição sobre o caminho intrabar (sem dados de 1 minuto). Com 0,5 pip de spread: −117R.
 
 ## 7. Estratégias futuras (não implementadas)
 B. Breakout Pullback · C. Failed Breakout em Trading Range · D. Continuação após rompimento com follow-through.
